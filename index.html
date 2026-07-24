@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="通过15个问题，探索你的隐藏社交人格，生成一份值得分享的私人社交档案。">
+  <title>朋友圈里的你｜探索你的隐藏社交人格</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main id="app">
+    <section class="screen landing is-active" id="landing-screen" aria-labelledby="hero-title">
+      <header class="site-header wrap">
+        <a class="brand" href="#" aria-label="朋友圈里的你首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>朋友圈里的你</span>
+        </a>
+        <span class="header-note">SOCIAL PERSONA ARCHIVE</span>
+      </header>
+
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">PRIVATE SOCIAL ARCHIVE · VOL. 01</p>
+          <h1 id="hero-title">你的朋友圈，<br>藏着真实的你</h1>
+          <p class="hero-subtitle">通过15个问题，<br>探索你的隐藏社交人格</p>
+          <button class="primary-button" id="start-button" type="button">
+            <span>开始探索</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="hero-visual" aria-label="抽象人物与朋友圈手机界面插画">
+          <span class="visual-index">01</span>
+          <svg class="hero-art" viewBox="0 0 640 760" role="img" aria-labelledby="hero-art-title hero-art-desc">
+            <title id="hero-art-title">社交人格抽象插画</title>
+            <desc id="hero-art-desc">一张由手机框架、侧脸线条和社交片段组成的抽象编辑插画</desc>
+            <rect x="72" y="30" width="410" height="700" rx="42" fill="#ded7e2" opacity=".62"/>
+            <rect x="115" y="5" width="410" height="700" rx="42" fill="#f8f4ed" stroke="#2b2926" stroke-width="3"/>
+            <rect x="258" y="24" width="124" height="12" rx="6" fill="#2b2926" opacity=".9"/>
+            <path d="M116 138h409" stroke="#d1c8bb" stroke-width="2"/>
+            <circle cx="162" cy="88" r="22" fill="#b6a6bb"/>
+            <path d="M201 77h104M201 97h68" stroke="#4a4742" stroke-width="8" stroke-linecap="round" opacity=".62"/>
+            <rect x="144" y="178" width="352" height="220" rx="5" fill="#d8c7b3"/>
+            <path d="M238 354c24-94 57-161 111-161 40 0 55 36 48 77-4 24-24 31-30 49-8 23 1 52 23 79" fill="#b4a5b9" opacity=".82"/>
+            <path d="M374 202c-15 40-18 74 6 98 18 19 9 56-25 64-45 10-97-11-133 34" fill="none" stroke="#2b2926" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="388" cy="269" r="3.5" fill="#2b2926"/>
+            <path d="M144 432h352M144 456h263M144 480h314" stroke="#4a4742" stroke-width="9" stroke-linecap="round" opacity=".32"/>
+            <circle cx="164" cy="532" r="21" fill="#c8b27f"/>
+            <path d="M202 521h139M202 543h216" stroke="#4a4742" stroke-width="8" stroke-linecap="round" opacity=".42"/>
+            <path d="M144 598h352M144 623h184" stroke="#4a4742" stroke-width="9" stroke-linecap="round" opacity=".25"/>
+            <path d="M79 606C27 545 18 454 56 383c27-51 80-76 121-120" fill="none" stroke="#2b2926" stroke-width="2"/>
+            <path d="M77 606c31-4 58 2 82 18" fill="none" stroke="#2b2926" stroke-width="2"/>
+            <path d="M548 178l28-18m-10 55 43-6m-50 45 34 20" fill="none" stroke="#a88f55" stroke-width="3" stroke-linecap="round"/>
+            <rect x="548" y="326" width="68" height="68" fill="#2b2926"/>
+            <path d="M568 346h28v28h-28z" fill="none" stroke="#f8f4ed" stroke-width="2"/>
+          </svg>
+          <div class="visual-caption">
+            <span>VISIBLE / HIDDEN</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-meta wrap" aria-label="测试信息">
+        <div><strong>15</strong><span>个问题</span></div>
+        <div><strong>≈ 3</strong><span>分钟完成</span></div>
+        <div><strong>01</strong><span>份专属报告</span></div>
+      </div>
+    </section>
+
+    <section class="screen quiz-screen" id="quiz-screen" aria-labelledby="question-title">
+      <header class="quiz-header wrap-narrow">
+        <button class="icon-button" id="back-button" type="button" aria-label="返回上一题">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="progress-copy">
+          <span id="progress-current">01</span><span class="progress-divider">/</span><span>15</span>
+        </div>
+        <span class="quiz-label">SOCIAL PERSONA</span>
+      </header>
+
+      <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+
+      <div class="quiz-main wrap-narrow">
+        <div class="question-stage" id="question-stage">
+          <p class="question-kicker" id="question-kicker">SCENE 01</p>
+          <h2 id="question-title"></h2>
+          <div class="options" id="options-container"></div>
+          <p class="answer-hint">跟随第一直觉作答</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen analysis-screen" id="analysis-screen" aria-live="polite">
+      <div class="analysis-inner">
+        <div class="archive-seal" aria-hidden="true">
+          <span>YOU</span>
+          <span>15</span>
+        </div>
+        <p class="eyebrow">PERSONA ANALYSIS</p>
+        <h2>正在整理你的<br>社交人格档案</h2>
+        <div class="analysis-line"><span id="analysis-progress"></span></div>
+        <p id="analysis-status">读取你的表达习惯...</p>
+      </div>
+    </section>
+
+    <section class="screen report-screen" id="report-screen" aria-labelledby="report-persona-name">
+      <header class="report-nav">
+        <a class="brand brand-light" href="#" id="report-home-link">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>朋友圈里的你</span>
+        </a>
+        <span>PERSONA REPORT · 2026</span>
+      </header>
+
+      <article id="report-content">
+        <section class="report-chapter report-cover" data-chapter="01">
+          <div class="chapter-number">01 / 08</div>
+          <div class="cover-layout">
+            <div>
+              <p class="eyebrow">YOUR SOCIAL PERSONA REPORT</p>
+              <h2>你的社交<br>人格报告</h2>
+              <p class="cover-date" id="report-date"></p>
+            </div>
+            <div class="cover-emblem" aria-hidden="true"><span id="cover-symbol">Y</span></div>
+          </div>
+          <div class="scroll-cue"><span></span>向下翻阅档案</div>
+        </section>
+
+        <section class="report-chapter persona-chapter" data-chapter="02">
+          <div class="chapter-number">02 / 08</div>
+          <div class="persona-title-block reveal">
+            <p class="eyebrow">YOUR HIDDEN PERSONA</p>
+            <h1 id="report-persona-name">夜晚观察者</h1>
+            <p class="persona-en" id="report-persona-en">THE NIGHT OBSERVER</p>
+            <div class="persona-index" id="report-persona-index">NO. 01</div>
+          </div>
+        </section>
+
+        <section class="report-chapter quote-chapter" data-chapter="03">
+          <div class="chapter-number">03 / 08</div>
+          <blockquote class="reveal" id="report-summary"></blockquote>
+          <p class="quote-note">你选择的沉默，并不等于没有表达。</p>
+        </section>
+
+        <section class="report-chapter keyword-chapter" data-chapter="04">
+          <div class="chapter-number">04 / 08</div>
+          <div class="chapter-heading reveal">
+            <p class="eyebrow">PERSONA KEYWORDS</p>
+            <h2>构成你的三个词</h2>
+          </div>
+          <div class="keyword-list reveal" id="keyword-list"></div>
+          <div class="metrics reveal" id="metrics-container" aria-label="人格特质数据"></div>
+        </section>
+
+        <section class="report-chapter story-chapter" data-chapter="05">
+          <div class="chapter-number">05 / 08</div>
+          <div class="story-index">A</div>
+          <div class="story-copy reveal">
+            <p class="eyebrow">YOUR MOMENTS</p>
+            <h2>你的朋友圈，<br>更像一间有窗的房间</h2>
+            <p id="report-moments"></p>
+          </div>
+        </section>
+
+        <section class="report-chapter story-chapter reverse" data-chapter="06">
+          <div class="chapter-number">06 / 08</div>
+          <div class="story-index">B</div>
+          <div class="story-copy reveal">
+            <p class="eyebrow">IN THEIR EYES</p>
+            <h2>别人眼中的你</h2>
+            <p id="report-impression"></p>
+          </div>
+        </section>
+
+        <section class="report-chapter strength-chapter" data-chapter="07">
+          <div class="chapter-number">07 / 08</div>
+          <div class="strength-grid reveal">
+            <div>
+              <p class="eyebrow">HIDDEN STRENGTH</p>
+              <h2>你的隐藏优势</h2>
+            </div>
+            <p id="report-strength"></p>
+          </div>
+        </section>
+
+        <section class="report-chapter final-chapter" data-chapter="08">
+          <div class="chapter-number">08 / 08</div>
+          <div class="final-inner reveal">
+            <p class="eyebrow">A NOTE FOR YOU</p>
+            <h2>给此刻的你</h2>
+            <p class="growth-text" id="report-growth"></p>
+            <div class="share-line">
+              <span>SHARE THIS LINE</span>
+              <blockquote id="report-share"></blockquote>
+            </div>
+            <div class="report-actions">
+              <button class="primary-button light-button" id="save-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+                <span>保存分享图</span>
+              </button>
+              <button class="text-button" id="restart-button" type="button">重新探索</button>
+            </div>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">分享图已保存</div>
+  <canvas id="share-canvas" width="1080" height="1440" hidden></canvas>
+</body>
+</html>
